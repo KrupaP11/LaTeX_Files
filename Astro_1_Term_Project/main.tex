@@ -1,0 +1,382 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{siunitx}
+\usepackage{natbib}
+\usepackage{subcaption}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{listings}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue]{hyperref}
+\input{comments}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CODE LISTINGS %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  columns=fullflexible,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  aboveskip=0.8em,
+  belowskip=0.8em
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% FOR TO DO %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Source - https://tex.stackexchange.com/a/313337
+% Posted by Joe Corneli
+% Retrieved 2026-06-15, License - CC BY-SA 3.0
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}%
+\hspace{-2.5pt}}
+\newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
+\renewcommand{\CancelColor}{\color{red}}   % makes all cancels red
+
+% Title formatting courtesy of Damein Koon
+\pretitle{\LARGE\bfseries}
+\posttitle{\par\vspace{2em}}
+\preauthor{\large}
+\postauthor{\par\vspace{1em}}
+\predate{\large}
+\postdate{\par\vspace{3em}}
+
+% Title hooks for vertical and horizontal centering
+\renewcommand\maketitlehooka{\null\vfill\begin{center}}
+\renewcommand\maketitlehookd{\end{center}\vfill\null}
+
+\title{SPS 5010 Astrophysics I Term Paper: About the TOV Equations}
+\author{Krupa Pothiwala \\[0.5em]
+December 6, 2026}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+    Neutron stars are the only place to study cold matter above nuclear density, and the equation of state (EOS) sets their mass–radius curve through the Tolman-Oppenheimer-Volkoff (TOV) equation. This paper traces the history leading to the TOV equation, derives it from first principles, and ends with a review of how neutron star physics has developed since.
+\end{abstract}
+
+\newpage
+\tableofcontents
+
+\newpage
+\section{Introduction}
+\label{Intro}
+We start in 1926, when Fowler used the new Fermi--Dirac statistics to explain white dwarfs. He showed that the pressure that holds them up comes from the Pauli exclusion principle, not from heat, which explains why white dwarfs can cool forever without collapsing \citep{fowler1926}.
+
+Later, in 1930, Stoner and others added special relativity and found the first hints of a maximum mass \citep{stoner1930}. A year later, Chandrasekhar showed the maximum mass limit exactly. When electrons become ultra-relativistic, pressure grows as $P \propto \rho^{4/3}$ instead of $\rho^{5/3}$. That softening means there is a maximum mass, $M_{Ch} = \frac{5.83}{\mu_e^2} ~M_\odot$, which turned out to be about $1.4 ~M_\odot$ for $\mu_e = 2$ \citep{chandrasekhar1931,chandrasekhar1984,shapiro1983}.
+
+The main takeaway is that this was the first time in the story that the equation of state controls a star's maximum mass. Later, \citet{landau1932} suggested that heavier stars would reach densities where nuclei touch and form ``one gigantic nucleus,'' where ordinary quantum mechanics might break down. In 1932, \citet{chadwick1932} discovered the neutron, and later \citet{baade1934} proposed that a supernova is the transition of an ordinary star into a ``neutron star'' made mostly of tightly packed neutrons. They also mentioned that the gravitational binding energy released would power the explosion.
+
+Many theories started popping up around this time, and in 1939 Tolman derived the general-relativistic equations for a static fluid sphere and found exact solutions for special density profiles \citep{tolman1939}. Later, Oppenheimer \& Volkoff took the same equations and integrated them numerically with a free (non-interacting) degenerate neutron gas as the equation of state (EOS) \citep{oppenheimer1939}. The equation is named after Tolman, Oppenheimer and Volkoff for this pair of papers. 
+
+We will look at the derivation in Section~\ref{sec:derivations}. Currently, neutron stars are the only place to study cold matter above nuclear density. The equation of state fixes the mass–radius (M-R) curve through the Tolman--Oppenheimer--Volkoff (TOV) equation, so measuring masses and radii tells you about nuclear physics. We also know from \citet{lindblom1992} that the map works both ways; in principle a measured M-R curve can be inverted to recover the EOS. 
+
+\section{Derivation of the TOV Equation}\label{sec:derivations}
+
+I will derive the metric for a spherically symmetric, static spacetime in order to get to the TOV equation. I have followed the derivation in \citet{schutz2022first}.
+
+\subsection{Setting Up}
+\textbf{Terminology:} a \emph{two-surface} is something that can be described with two coordinates. A \emph{two-sphere} is a two-surface whose line element is
+\begin{equation}
+    dl^2 = r^2(d\theta^2 + \sin^2\theta\, d\phi^2)
+\end{equation}
+with $r$ independent of $\theta$ and $\phi$.
+
+We start with Minkowski spacetime and use geometrized units with $G = c = 1$:
+\begin{equation}
+    ds^2 = -dt^2 + dr^2 + r^2(d\theta^2 + \sin^2\theta\, d\phi^2)
+\end{equation}
+where $d\Omega^2 = d\theta^2 + \sin^2\theta\, d\phi^2$.
+
+If we set $t$ and $r$ to be constant ($dt = dr = 0$), distances along those surfaces can be written as
+\begin{equation}
+    dl^2 = f(r', t)\, d\Omega^2
+\end{equation}
+where $f(r',t)$ is an unknown function on our manifold of $r'$ and $t$. We can absorb the unknown function into a coordinate transformation $(r',t) \rightarrow (r, t)$:
+\begin{equation}
+    f(r', t) \equiv r^2
+\end{equation}
+Since the two-sphere sits inside a curved 3D space, $r$ does not have to be a radial distance to a center, because there may be no center. Here $r$ is the curvature coordinate, or area coordinate.
+
+For example, on Earth we stand on a two-sphere geometrically and never reference the core; we are on a two-sphere in 3D space.
+
+We know that $r$ is independent of $\theta$ and $\phi$, but how do $\theta$ and $\phi$ on one sphere relate to those on the next?
+
+Consider two different two-spheres, one at $r$ and another at $r+dr$. We choose $\theta$ and $\phi$ so that the curves of constant $\theta$ and $\phi$ run orthogonally to the two-spheres. Then $\vec{e}_r$ is orthogonal to $\vec{e}_\theta$ and $\vec{e}_\phi$:
+\begin{equation}
+    \vec{e}_r \cdot \vec{e}_{\theta} = \vec{e}_r \cdot \vec{e}_{\phi} = 0 \implies g_{r\theta} = g_{r\phi} = 0
+\end{equation}
+Therefore we can write the metric as
+\begin{equation}
+    ds^2 = g_{tt}\,dt^2+ 2g_{tr}\,dr\,dt + 2g_{t\theta}\,d\theta\, dt + 2g_{t\phi}\,d\phi\, dt + g_{rr}\,dr^2 + r^2\,d\Omega^2
+\end{equation}
+
+Since we want the spacetime to be spherically symmetric, $\vec{e}_t$ is orthogonal to $\vec{e}_\theta$ and $\vec{e}_\phi$, and therefore $g_{t\theta} = g_{t \phi} = 0$. The general metric of a spherically symmetric spacetime is then
+\begin{equation}
+    ds^2 = g_{tt}\,dt^2 + 2g_{tr}\,dr\,dt + g_{rr}\,dr^2 + r^2\,d\Omega^2
+\end{equation}
+
+Now, what does it mean for a metric to be static? A static spacetime has two properties:
+\begin{itemize}
+    \item all metric components are independent of $t$;
+    \item the geometry is unchanged by time reversal, $t\rightarrow -t$.
+\end{itemize}
+The second property means the coordinate transformation $(t, r, \theta, \phi) \rightarrow (-t, r, \theta, \phi)$ has the following properties:
+\begin{equation}
+    L^{\bar{t}}{}_t = -1, \qquad L^i{}_j = \delta^i{}_j \label{eq:identities}
+\end{equation}
+Equation~\eqref{eq:identities} implies:
+\begin{align}
+    g_{\bar{t}\bar{t}} &= (L^{t}{}_{\bar{t}})^2 g_{tt} = g_{tt},\\
+    g_{\bar{t}\bar{r}} &= L^t{}_{\bar{t}}\, L^r{}_{\bar{r}}\, g_{tr} = -g_{tr}, \label{eq:unsymmetric}\\
+    g_{\bar{r}\bar{r}} &= (L^r{}_{\bar{r}})^2 g_{rr} = g_{rr}
+\end{align}
+We can't have what equation~\eqref{eq:unsymmetric} gives, because it implies that the geometry changes under time reversal, whereas the geometry must be unchanged. Therefore
+\begin{equation}
+    g_{tr} \equiv 0 \implies ds^2 = g_{tt}\,dt^2 + g_{rr}\,dr^2 + r^2\,d\Omega^2 \label{eq:generalized}
+\end{equation}
+We can replace the generic $g_{tt}$ and $g_{rr}$ with unknown functions of $r$:
+\begin{equation}
+    ds^2 = -e^{2\Phi}dt^2 + e^{2\Lambda}dr^2 + r^2\,d\Omega^2 \label{eq:metric}
+\end{equation}
+The substitution in equation~\eqref{eq:metric} only holds as long as $g_{tt} < 0$ and $g_{rr} > 0$ everywhere. \textit{Side comment: It doesn't hold for black holes.}
+
+Far from the star, we impose the boundary condition
+\begin{equation}
+    \lim_{r \to \infty} \Phi(r) = \lim_{r \to \infty} \Lambda(r) = 0
+\end{equation}
+which means the spacetime is asymptotically flat.
+
+\subsection{Solving for Einstein Tensor Components}
+The following steps lead to the Einstein tensor components:
+\begin{enumerate}
+    \item Solve for the Christoffel symbols:
+    \begin{equation}
+       \Gamma^\alpha_{\mu\nu} = \frac{1}{2}g^{\alpha\lambda}\left( \partial_\mu g_{\lambda\nu} + \partial_\nu g_{\lambda\mu} - \partial_\lambda g_{\mu\nu} \right)
+    \end{equation}
+    \item Solve for the Riemann tensor:
+    \begin{equation}
+        R^\alpha{}_{\beta\mu\nu} = \partial_\mu \Gamma^\alpha_{\beta \nu} - \partial_\nu \Gamma^\alpha_{\beta \mu} + \Gamma^\alpha_{\mu \lambda}\Gamma^\lambda_{\beta \nu} - \Gamma^\alpha_{\nu \lambda}\Gamma^\lambda_{\beta \mu}
+    \end{equation}
+    \item Contract it to get the Ricci tensor:
+    \begin{equation}
+        R_{\mu\nu} = R^\alpha{}_{\mu\alpha\nu} = g^{\alpha\beta}R_{\alpha\mu\beta\nu}
+    \end{equation}
+    \item Contract once more to get the curvature scalar:
+    \begin{equation}
+        R = g^{\mu\nu}R_{\mu\nu}
+    \end{equation}
+    \item Then plug these into the following equation to get the Einstein tensor components:
+    \begin{equation}
+        G_{\mu \nu} = R_{\mu \nu} - \frac{1}{2}g_{\mu\nu}R \label{eq:Einstein}
+    \end{equation}
+\end{enumerate}
+
+\subsubsection{Step 0: Metric and inverse}
+Here $\Phi = \Phi(r)$, $\Lambda = \Lambda(r)$, and $'\equiv d/dr$:
+\begin{align}
+    g_{\mu\nu} &= \mathrm{diag}\left(-e^{2\Phi}, ~e^{2\Lambda}, ~r^2, ~r^2\sin^2\theta ~\right)\\
+    g^{\mu\nu} &= \mathrm{diag}\left(-e^{-2\Phi}, ~e^{-2\Lambda}, ~r^{-2}, ~r^{-2}\sin^{-2}\theta ~\right),
+\end{align}
+
+\subsubsection{Step 1: Christoffel Symbols}
+Because the metric is diagonal, $\Gamma^\alpha_{\mu\nu}$ only involves $g^{\alpha\alpha}$. For example:
+\begin{align}
+    \Gamma^r_{tt} &= \frac{1}{2} g^{rr}(-\partial_rg_{tt}) = \frac{1}{2}e^{-2\Lambda}~\partial_r(e^{2\Phi}) = \Phi'~e^{2(\Phi - \Lambda)}
+\end{align}
+
+The nonzero symbols (up to the symmetry $\Gamma_{\mu\nu}^\alpha = \Gamma_{\nu\mu}^\alpha$) are
+\begin{align}
+    \Gamma^t_{tr} &= \Phi', &
+    \Gamma^r_{tt} &= \Phi' e^{2(\Phi-\Lambda)}, \nonumber\\
+    \Gamma^r_{rr} &= \Lambda', &
+    \Gamma^r_{\theta\theta} &= -r e^{-2\Lambda}, \nonumber\\
+    \Gamma^r_{\phi\phi} &= -r\sin^2\theta\, e^{-2\Lambda}, &
+    \Gamma^\theta_{r\theta} &= \Gamma^\phi_{r\phi} = \frac{1}{r}, \nonumber\\
+    \Gamma^\theta_{\phi\phi} &= -\sin\theta\cos\theta, &
+    \Gamma^\phi_{\theta\phi} &= \cot\theta
+\end{align}
+
+\subsubsection{Step 2: Riemann Tensor}
+Using the symmetries $R_{\alpha \beta \mu \nu} = -R_{\beta \alpha \mu \nu} = - R_{\alpha \beta \nu \mu} = R_{\mu \nu \alpha \beta}$, the independent nonzero components are:
+\begin{align}
+    R^t{}_{rtr} &= \Phi'\Lambda' - \Phi'' - \Phi'^2, &
+    R^t{}_{\theta t\theta} &= -r\Phi' e^{-2\Lambda}, \\
+    R^t{}_{\phi t\phi} &= -r\sin^2\theta\,\Phi' e^{-2\Lambda}, &
+    R^r{}_{\theta r\theta} &= r\Lambda' e^{-2\Lambda}, \\
+    R^r{}_{\phi r\phi} &= r\sin^2\theta\,\Lambda' e^{-2\Lambda}, &
+    R^\theta{}_{\phi\theta\phi} &= \sin^2\theta\left(1-e^{-2\Lambda}\right)
+\end{align}
+
+All others follow from the symmetries, raising/lowering with the diagonal metric (e.g. $R^r_{trt} = g^{rr}g_{tt}R^t_{rtr}$).
+
+\subsubsection{Step 3: Ricci Tensor}
+Contracting, e.g. $R_{tt} = R^r_{trt} + R^\theta{}_{t \theta t} + R^\phi_{t \phi t} $ gives:
+\begin{align}
+    R_{tt} &= e^{2(\Phi-\Lambda)}\left[\Phi'' + \Phi'^2 - \Phi'\Lambda' + \frac{2\Phi'}{r}\right], \\
+    R_{rr} &= -\Phi'' - \Phi'^2 + \Phi'\Lambda' + \frac{2\Lambda'}{r}, \\
+    R_{\theta\theta} &= e^{-2\Lambda}\left[r\left(\Lambda'-\Phi'\right)-1\right] + 1, \\
+    R_{\phi\phi} &= \sin^2\theta\, R_{\theta\theta},
+\end{align}
+and all off-diagonal components vanish.
+
+\subsubsection{Step 4: Ricci Scalar}
+\begin{equation}
+    \begin{split}
+        R = {}& -2e^{-2\Lambda}\Big[\Phi''+\Phi'^2 - \Phi'\Lambda' + \frac{2}{r} \left( \Phi' - \Lambda' \right)
+        + \frac{1}{r^2} \Big] + \frac{2}{r^2}
+    \end{split}
+\end{equation}
+
+Substituting into $G_{\mu\nu} = R_{\mu \nu} - \frac{1}{2}g_{\mu\nu}R$, we get the same components as given in the textbook:
+\begin{align}
+    G_{tt} &= \frac{e^{2\Phi}}{r^2}\left[1 - e^{-2\Lambda}
+          + 2r\Lambda' e^{-2\Lambda}\right] = \frac{e^{2\Phi}}{r^2}\frac{d}{dr}\!\left[r\left(1-e^{-2\Lambda}\right)\right], \\
+    G_{rr} &= -\frac{e^{2\Lambda}}{r^2}\left(1-e^{-2\Lambda}\right)
+          + \frac{2\Phi'}{r}, \\
+    G_{\theta\theta} &= r^2 e^{-2\Lambda}\left[\Phi'' + \Phi'^2
+          + \frac{\Phi'}{r} - \Phi'\Lambda' - \frac{\Lambda'}{r}\right], \\
+    G_{\phi\phi} &= \sin^2\theta\, G_{\theta\theta},
+\end{align}
+with all off-diagonal components zero. In the first line we used $\frac{d}{dr} \left(re^{-2\Lambda}\right) = e^{-2\Lambda}(1-2r\Lambda')$.
+
+\subsection{Stress-Energy Tensor}
+We need the stress-energy tensor to finish this derivation. Static stars have no spatial velocity, so the only velocity component that survives is $t$. Normalizing it gives
+\begin{equation}
+    \vec{u}\cdot \vec{u} = -1
+\end{equation}
+Note that lowering the index changes the value:
+\begin{align}
+    u^t &= e^{-\Phi}\\
+    u_t &= g_{tt}u^t = -e^{2\Phi}e^{-\Phi} = -e^{\Phi}
+\end{align}
+With the perfect-fluid stress-energy tensor we get all the diagonal components, where $\rho$ is the total energy density (rest mass plus internal energy, not just the rest-mass density) and $p$ is the pressure, both measured in the fluid's rest frame:
+\begin{align}
+    T_{\mu\nu} &= (\rho + p)\,u_\mu u_\nu + p\,g_{\mu\nu}\\[8pt]
+    T_{tt} &= (\rho + p)e^{2\Phi} - pe^{2\Phi} = \rho e^{2\Phi}\\[8pt]
+    T_{rr} &= pe^{2\Lambda}\\[8pt]
+    T_{\theta\theta} &= pr^2\\[8pt]
+    T_{\phi\phi} &= pr^2\sin^2\theta
+\end{align}
+
+Taking the covariant derivative and setting it to zero gives the conservation laws:
+\begin{align}
+    \nabla_\beta T^{\alpha\beta} = \partial_\beta T^{\alpha\beta} + \Gamma^\alpha_{\mu\beta}T^{\mu\beta} + \Gamma^\beta_{\mu\beta}T^{\alpha\mu} = 0
+\end{align}
+For a static fluid, $u^r = u^\theta = u^\phi = 0$, and $\alpha = t$ component vanishes. So, the only free variable for a static star is $\alpha = r$. Using the Christoffel symbols from Step 1, its three terms are:
+\begin{align}
+    \partial_r T^{rr} &= e^{-2\Lambda}\left(p' - 2\Lambda' p\right), \\
+    \Gamma^r_{\mu\beta}T^{\mu\beta} &= \Gamma^r_{tt}T^{tt} + \Gamma^r_{rr}T^{rr} + \Gamma^r_{\theta\theta}T^{\theta\theta} + \Gamma^r_{\phi\phi}T^{\phi\phi} \nonumber\\
+    &= e^{-2\Lambda}\left(\rho\Phi' + p\Lambda' - \frac{2p}{r}\right), \\
+    \Gamma^\beta_{r\beta}T^{rr} &= \left(\Gamma^t_{tr} + \Gamma^r_{rr} + \Gamma^\theta_{r\theta} + \Gamma^\phi_{r\phi}\right)T^{rr} \nonumber\\
+    &= e^{-2\Lambda}\left(p\Phi' + p\Lambda' + \frac{2p}{r}\right)
+\end{align}
+Adding them, the $\Lambda'$ and $2p/r$ terms cancel:
+\begin{align}
+    \nabla_\beta T^{r\beta} = e^{-2\Lambda}\left[p' + (\rho + p)\Phi'\right] = 0
+    \implies (\rho+p)\frac{d\Phi}{dr} = -\frac{dp}{dr} \label{eq:hydrostatic}
+\end{align}
+
+\subsection{TOV Equation}
+Using the Einstein tensor components and the stress-energy components, we get:
+\begin{align}
+    G_{tt} &= 8\pi T_{tt}\\[8pt]
+    \frac{\cancel{e^{2\Phi}}}{r^2} \frac{d}{dr}\left[r(1-e^{-2\Lambda})\right] &= 8\pi \rho\, \cancel{e^{2\Phi}}\\[4pt]
+    \frac{d}{dr}\left[r(1-e^{-2\Lambda})\right] &= 8\pi\rho r^2\\[4pt]
+    r(1-e^{-2\Lambda}) &= 2\int_0^r 4\pi\rho r'^2\, dr' \\[4pt]
+    \frac{r}{2}(1-e^{-2\Lambda}) &= \int_0^r 4\pi\rho r'^2\, dr'\\[4pt]
+    \therefore m(r) &\equiv \frac{r}{2}(1-e^{-2\Lambda})\\[4pt]
+    \implies g_{rr} &= e^{2\Lambda} = \left(1-\frac{2m}{r}\right)^{-1}
+\end{align}
+We set the $m(0) = 0$ in order to drop the integration constant. Now that we have $m(r)$ defined, we can solve for $d\Phi/dr$:
+\begin{align}
+    G_{rr} &= 8\pi T_{rr}\\[4pt]
+    -\frac{e^{2\Lambda}}{r^2}(1-e^{-2\Lambda}) +\frac{2}{r} \frac{d\Phi}{dr} &= 8\pi pe^{2\Lambda}\\[4pt]
+    -\frac{e^{2\Lambda}}{r^2}\frac{r}{2}(1-e^{-2\Lambda}) + \frac{d\Phi}{dr} &= 4\pi rpe^{2\Lambda}\\[4pt]
+    \text{Recall: } m(r) &= \frac{r}{2}(1-e^{-2\Lambda})\\[4pt]
+    \therefore \frac{d\Phi}{dr} &= 4\pi rpe^{2\Lambda} +\frac{e^{2\Lambda}}{r^2}m\\[4pt]
+    \frac{d\Phi}{dr} &= \frac{e^{2\Lambda}(4\pi r^3 p + m)}{r^2}\\[4pt]
+    \text{Recall: } e^{2\Lambda} &= \left(1-\frac{2m}{r}\right)^{-1} = \frac{r}{r-2m}\\[4pt]
+    \therefore \frac{d\Phi}{dr} &= \frac{4 \pi pr^3 + m(r)}{r[r-2m(r)]}
+\end{align}
+Now that we have $d\Phi/dr$, we can put it into equation~\eqref{eq:hydrostatic} and get the TOV equation:
+\begin{align}
+    \boxed{\frac{dp}{dr} = -(\rho+p)\left[ \frac{m + 4\pi r^3 p}{r(r-2m)}\right]}
+\end{align}
+
+\subsection{Closing the System}
+The structure equations are:
+\begin{align}
+    \frac{dm}{dr} &= 4\pi r^2 \rho, \\
+    \frac{dp}{dr} &= -(\rho+p)\frac{m + 4\pi r^3 p}{r(r-2m)}, \\
+    \frac{d\Phi}{dr} &= \frac{m + 4\pi r^3 p}{r(r-2m)},
+\end{align}
+There are more unknowns then there are equations. To make it work we use an equation of state $p = p(\rho)$. The boundary conditions are $m(0) = 0$ and $p(0) = p_c$ at the center. The surface $r = R$ is where $p(R) = 0$, and the total mass is $M = m(R)$. Outside the star, $\rho = p = 0$, so $m = M$ is constant.
+
+\textbf{Newtonian limit:} for $p \ll \rho$, $4\pi r^3 p \ll m$, and $2m \ll r$, the TOV equation reduces to
+\begin{equation}
+    \frac{dp}{dr} = -\frac{m\rho}{r^2} \quad \longrightarrow \quad \frac{dp}{dr} = -\frac{G m \rho}{r^2}
+\end{equation}
+with $G$ restored, which is Newtonian hydrostatic equilibrium.
+
+\section{State of the Field}
+\label{Field}
+In this section I will go through the history after the equations saw the light. 
+\subsection{A theory with almost no data}
+After these equations were derived, the problem was well-posed: pick an EOS, integrate the TOV equation, and get an M-R curve. However, the issue then became which EOS to pick, because dozens of EOS models fit the data. The only good data we had were masses near 1.4 $M_\odot$ from binary pulsars, and almost every model can produce a 1.4 $M_\odot$ star \citep{hulse1975,lattimer2001}.
+
+Around this time, asteroseismology was born, but only as a theory. \citet{thorne1967} set up non-radial oscillations of a TOV star in full general relativity. Later \citet{lindblom1983} computed the mode frequencies and damping times for realistic equations of state. Then \citet{andersson1998} found that the f-mode frequency tracks the mean density $\sqrt{M/R^3}$. This means detecting an f-mode would measure the mass and the radius. On top of that, the r-mode instability showed that gravitational radiation can drive certain modes unstable in spinning stars \citep{andersson1998rmode,friedman1998}. 
+
+The first observational evidence came from magnetar giant flares. Quasi-periodic X-ray oscillations were seen in SGR 1806-20 and SGR 1900+14, and they are interpreted as torsional oscillations of the crust \citep{israel2005,strohmayer2005,watts2006}.
+
+\subsection{Mass Limit and soft EOS}
+The $2 ~M_\odot$ pulsars ruled out every EOS whose TOV maximum mass was below $2 ~M_\odot$. It ruled out a lot of models with hyperons or kaon condensates. This was the perfect example of a TOV-based constraint \citep{demorest2010,antoniadis2013}.
+
+At this stage, theory was preparing for gravitational waves. \citet{hinderer2008} showed that tidal deformability comes from a perturbation of the TOV solution. \citet{yagi2013} found the I-Love-Q relations that are almost independent of the EOS. On the nuclear side, nuclear theory pinned down the low-density end. Chiral effective field theory constrained the EOS up to about nuclear saturation density \citep{hebeler2013}. \citet{bedaque2015} found that $2~M_\odot$ stars require the speed of sound ($c_s^2$) to rise above the ``conformal'' value of $1/3$ somewhere inside the star.
+
+\subsection{The multi-messenger revolution}
+The best evidence neutron star physics has received came from the gravitational wave event GW170817, the first binary neutron star merger, which gave an upper limit on tidal deformability. That ruled out very stiff (large radius) equations of state \citep{abbott2017gw170817,abbott2018eos,annala2018}.
+
+The Neutron Star Interior Composition Explorer (NICER), a NASA soft X-ray telescope on the ISS \citep{gendreau2016}, began measuring radii by modeling how hot spots on a spinning pulsar distort its X-ray pulses (light bending in GR) \citep{riley2019,miller2019,riley2021,miller2021}. Adding the J0740 measurement raised the lower limit on the radius of a $1.4 ~M_\odot$ star and shrank the range to $11.8$--$13.4$ km (90\% credibility) and $12.2$--$13.1$ km (68\% credibility) \citep{miller2021}.
+
+Soon after this, the first seismology test happened: the search for post-merger oscillations after GW170817 found nothing \citep{abbott2017postmerger}. Later, another object came to light: GW190814, whose companion's mass was measured to be $2.6 ~M_\odot$, which could be either the heaviest neutron star or the lightest black hole \citep{abbott2020gw190814}.
+
+\subsection{Masses and Radii}
+Recently, J0952-0607 was found to be a ``black widow'' pulsar. Its fitted mass is $2.35 ~\pm~ 0.17 ~M_\odot$, the largest well-measured mass to date \citep{romani2022}. Last December, a reanalysis tightened the mass to $2.35 ~\pm~ 0.11 ~M_\odot$ \citep{romani2025}. Later, GW230529 involved an object of $2.5$ to $4.5 ~M_\odot$, in the possible gap between the heaviest known neutron stars and the lightest black holes \citep{abac2024gw230529}.
+
+Another pulsar, J0437--4715, has a mass of $1.418 ~\pm~ 0.037 ~M_\odot$, with an equatorial radius of $11.36 ~(+0.95/-0.63)$ km. This radius measurement favors softer dense-matter equations of state \citep{choudhury2024}. Two recent edge-on pulsars give small radii: 
+\begin{itemize}
+    \item J0614--3329 has $R_{eq} = 10.29 ~(+1.01/-0.86)$ km for a $1.44 ~M_\odot$ star \citep{mauviard2025}.
+    \item PSR J1614--2230 has $R_{eq} = 10.06 ~(+1.25/-0.87)$ km for a $1.937 ~M_\odot$ star \citep{mauviard2026}.
+\end{itemize}
+The small radii may be partly a modeling systematic rather than physics \citep{mauviard2026}.
+
+A 2025 analysis gives $R_{1.4} = 12.2 ~\pm~ 0.5$ km and $R_{2.1} = 11.9 ~\pm~ 0.5$ km, central densities always below $5\times$ nuclear density, and a maximum mass of $2.3 ~M_\odot$ \citep{brandes2025}.
+
+\subsection{Conclusion}
+
+\citet{annala2020} argues that matter in $1.4 ~M_\odot$ stars matches nuclear models, but matter in maximally massive stars looks like the deconfined phase, which they read as evidence for quark-matter cores \citep{annala2023}. Some recent theories suggest that neutron stars could harbor dark matter in their cores or around them \cite{rutherford2023}. Since perturbative QCD is valid at very high density, it constrains the EOS from above. Neutron stars sit between two theoretical limits \citep{komoltsev2022}. The O4b run from LIGO found no new neutron star events, and neutron star oscillation modes are still undetected \citep{abac2026gwtc5}. So far, the TOV and GR framework works very well: the maximum mass is constrained to $M_{max} ~\gtrsim~ 2.0 - 2.35 ~M_\odot$, the EOS is fixed below $\sim1-2\times$ nuclear density, the radius is constrained to $R_{1.4} \approx 12 ~\pm~ 0.5$ km, and the squared speed of sound must exceed $c_s^2 = 1/3$ somewhere \citep{brandes2025}.
+
+We don't know the EOS at $2-5\times$ nuclear density, whether neutron stars have quark cores, or the true maximum mass. We don't have any seismology data, and all we can do is hope to get some data and new science from the O5 run of LIGO, Einstein Telescope, and Cosmic Explorer.
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{apalike}
+\bibliography{citations}
+
+\end{document}
